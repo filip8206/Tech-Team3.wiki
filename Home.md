@@ -5,6 +5,9 @@
 * Filip Hensels
 16 Februari 2024
 
+Back-end: Lorenzo en Filip
+Front-end: Binc en Tjeerd
+
 ## Concept
 Als concept hebben wij er voor gekozen om een website te maken waar je nieuwe muziek kan ontdekken. Hier zit dan een database met nummers aan gekoppeld waar je tussen kan filteren.
 
