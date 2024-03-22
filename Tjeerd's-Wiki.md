@@ -5,7 +5,7 @@ Naam: Tjeerd van der Wal
 
 Student nummer: 500937200
 
-## Moet nog wel wat dingetjes in eigen woorden zetten, maar dit is eerste opzet, ook nog op een antal plekken duidelijk omschrijven wat ik er van he geleerd en hoe ik dit later weer kan toepassen. Ook extra documenten linken met vorbeelden
+## Moet nog wel wat dingetjes in eigen woorden zetten, maar dit is eerste opzet, ook nog op een antal plekken duidelijk omschrijven wat ik er van he geleerd en hoe ik dit later weer kan toepassen. Ook extra documenten linken met vorbeelden. Ook de vormgeving is nog niet helemaal toppie 😿 
 
 ## :one: Week 1
 In week 1 zijn we met de volgende onderwerpen mee bezig geweest:
