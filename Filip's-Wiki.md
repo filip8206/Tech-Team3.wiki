@@ -26,9 +26,12 @@ Dit is de wiki van Lorenzo, hieronder beschrijf ik wat ik in elke week gedaan he
 
 # Week 3
 
+
 # Week 4
+registreren en inloggen, becrypt
 
 # Week 5
+Session storage
 
 # Week 6
 Deze week heb ik veel voortgang geboekt met het registreren en het profiel aanmaken. Deze functies zijn nu klaar. Voor deze functies heb ik voor het eerst session storage, Multer en checkbox-values gebruikt.
