@@ -93,7 +93,7 @@ We hebben alle verschillende onderdelen opgeschreven die we in de site willen st
 ## Week 6
 
 **A - ORIËNTEREN EN BEGRIJPEN**
-
+Ik ben deze week aan de slag gegaan met het filter
 
 **B - VERBEELDEN EN CONCEPTUALISEREN**
 
