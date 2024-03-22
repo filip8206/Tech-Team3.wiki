@@ -31,5 +31,10 @@ Dit is de wiki van Lorenzo, hieronder beschrijf ik wat ik in elke week gedaan he
 # Week 5
 
 # Week 6
-Deze week heb ik veel voortgang geboekt met het registreren en het profiel aanmaken. Deze functies zijn nu klaar. Voor deze functies heb ik voor het eerst session storage, Multer en checkbox-values gebruikt. Door session storage te gebruiken is het veel makkelijker om functies te maken zoals het bewerken van je profiel.
+Deze week heb ik veel voortgang geboekt met het registreren en het profiel aanmaken. Deze functies zijn nu klaar. Voor deze functies heb ik voor het eerst session storage, Multer en checkbox-values gebruikt.
 
+## Oriënteren en begrijpen
+Omdat ik deze week veel technologische uitdagingen had, moest ik op zoek gaan naar verschillende methodes om deze functies te maken. Hiervoor ben ik op zoek gegaan naar de npm modules Multer en Path. Deze zorgen er voor dat profielfoto's die worden geüpload worden opgeslagen met een goede naam en file-extension.
+
+## Prototypen en uitwerken
+Ook deze week heb ik weer veel gecodeerd aan de back-end en heb ik een werkende pagina gemaakt waarmee je je favoriete genres, profielfoto en een kort stukje tekst over jezelf kan uploaden.
