@@ -40,10 +40,15 @@ Dit is niet van toepassing, we hebben deze week geen prototypen gemaakt voor het
 Ik heb de tweede week enorm veel hulp gevraagd aan zowel medestudenten als docenten, omdat ik heel veel moeite had met het begrijpen van node en NPM. Ook dacht ik steeds dat ik de werkgroep had gevolgd en dat alles werkte terwijl ik de eerstvolgende les erachter kwam dat ik enorm achter liep waardoor ik die werkgroep weer half aan het volgen was.
 
 We hebben een taakverdeling gemaakt om te verdelen wie wat gaat doen aan de website, die ziet er als volgt uit:
+
 Inlog     Lorenzo
+
 Registreren      Filip    
+
 Profiel bewerken    Filip
+
 Nummers zien en filteren     Lorenzo
+
 Gebruikers zien en matchen      Lorenzo
 
 ## Week 3
