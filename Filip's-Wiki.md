@@ -1,6 +1,3 @@
-# Lorenzo's Wiki
-Dit is de wiki van Lorenzo, hieronder beschrijf ik wat ik in elke week gedaan heb aan welke competenties
-
 ## Competenties
 
 **A - ORIËNTEREN EN BEGRIJPEN**
