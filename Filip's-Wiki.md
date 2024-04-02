@@ -19,8 +19,6 @@
 > _(1) Geeft en herkent constructieve feedback, verwerkt feedback en vraagt hulp waar nodig_
 > _(2) Werkt in teamverband, is bekend met verschillende rollen en disciplines en kan dat proces omzetten naar het vertalen van het eindproduct naar de doelgroep_
 
-# Week 1 en 2
-
 # Week 3
 
 
