@@ -52,6 +52,20 @@ Deze week heb ik de filters volledige afgerond en samen met Lorenzo ervoor gezor
 **Responsiveness**  
 Ook heb ik deze week gewerkt aan responsiveness. De website is een mobile-first ontwerp, welke we óók wilden uitbreiden naar desktop - en alles daar tussenin - om het inclusiever te maken en meer gebruikers te trekken. Ik heb één kantelpunt toegevoegd: 800px, waarop een aantal elementen veranderen. Zoals de menubalk (van hamburger naar uitgeklapt), de padding en uitlijning van containers en de grootte van typografie en afbeeldingen. Zo zijn ze voor elk device geoptimaliseerd.
 
+```javascript
+@media screen and (max-width: 800px) {
+    :root {
+        --font-titel: 20px;
+        --font-ondertitel: 18px;
+        --container: 125px;
+    }
+
+    .normaal_menu {
+        display: none;
+    }
+}
+```
+
 **Meer Details Toevoegen**  
 Verder ben ik meer details gaan toevoegen, zoals animaties. De animaties maken de gebruikerservaring beter en geven een soepeler gevoel. Zo heb ik diverse animaties toegevoegd bij het hoveren op, uitklappen van en klikken op elementen.
 
