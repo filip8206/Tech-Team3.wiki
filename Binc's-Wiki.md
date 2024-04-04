@@ -96,6 +96,23 @@ De like animatie was lastiger dan ik dacht, aangezien ik een SVG wilde inkleuren
 **Prototypen en Uitwerken**  
 Ook ben ik deze week begonnen met een nieuwe media query: darkmode. Aangezien ik eerder in dit project gebruik ben gaan maken van variabelen, kon ik deze eenvoudig implementeren. Ik vroeg aan het team welke kleuren combinaties zij het mooiste vonden, en implementeerde deze.
 
+```css
+@media (prefers-color-scheme: dark) {
+    :root {
+        --achtergrond-licht: var(--achtergrond-donker);
+        --container-licht: var(--container-donker);
+        --tekst-donker: var(--tekst-licht);
+        --accent1: orange;
+    }
+
+    .titel-flex-main svg path,
+    .titel-flex svg path {
+        stroke-width: 1.5px;
+        stroke: white;
+    }
+  }
+```
+
 # Week van 1 april
 
 ### WEEK 8
