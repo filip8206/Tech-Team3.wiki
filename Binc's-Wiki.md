@@ -9,11 +9,13 @@ In de eerste week heb ik mij vooral bezig gehouden met het begrijpen van de opdr
 **Verbeelden en Conceptualiseren, Samen Ontwerpen**  
 Deze week zijn we begonnen aan de eerste schetsen van ons idee. Samen zijn we gaan zitten en hebben we de eerste ideeën geconceptualiseerd. Eerst bedachte we de functies die we wilden implementeren en vervolgens gingen we deze uitwerken op lofi niveau. Al snel kwamen we met een home- en detailpagina waarop je muziek kon filteren aan de hand van wat de gebruiker leuk vindt, deze kan liken en zo mensen kan ontdekken die dezelfde smaak hebben. Hiervoor maken we de volgende pagina’s: registreren en inloggen, browsen en filteren, matchen en chatten, aanpassen en personaliseren. Elke pagina heeft zijn eigen back- en frontend deel, en ik zal verantwoordelijk zijn voor het front-end gedeelte. We hebben een taakverdeling gemaakt om functies te verdelen, zodat iedereen zijn eigen deel had. Tjeerd werkt aan het inloggen, registreren en profiel voltooien, en ik werk aan de home-, match en chatpagina.
 
+```javascript
 function greet(name) {
     return 'Hello, ' + name + '!';
 }
 
 console.log(greet('World'));
+```
 
 
 # Week van 26 februari
