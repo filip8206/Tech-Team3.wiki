@@ -52,7 +52,7 @@ Deze week heb ik de filters volledige afgerond en samen met Lorenzo ervoor gezor
 **Responsiveness**  
 Ook heb ik deze week gewerkt aan responsiveness. De website is een mobile-first ontwerp, welke we óók wilden uitbreiden naar desktop - en alles daar tussenin - om het inclusiever te maken en meer gebruikers te trekken. Ik heb één kantelpunt toegevoegd: 800px, waarop een aantal elementen veranderen. Zoals de menubalk (van hamburger naar uitgeklapt), de padding en uitlijning van containers en de grootte van typografie en afbeeldingen. Zo zijn ze voor elk device geoptimaliseerd.
 
-```javascript
+```css
 @media screen and (max-width: 800px) {
     :root {
         --font-titel: 20px;
@@ -66,7 +66,6 @@ Ook heb ik deze week gewerkt aan responsiveness. De website is een mobile-first 
 }
 ```
 
-**Meer Details Toevoegen**  
 Verder ben ik meer details gaan toevoegen, zoals animaties. De animaties maken de gebruikerservaring beter en geven een soepeler gevoel. Zo heb ik diverse animaties toegevoegd bij het hoveren op, uitklappen van en klikken op elementen.
 
 # Week van 18 maart
@@ -76,7 +75,12 @@ Verder ben ik meer details gaan toevoegen, zoals animaties. De animaties maken d
 **Prototypen en Uitwerken, Samen Ontwerpen**  
 Deze week heb ik nieuwe pagina’s gekoppeld en mij verdiept hoe ik deze werkend kan maken. Ik wilde een begin gaan maken op de match en profieldetail pagina’s. Deze pagina’s zijn qua layout hetzelfde als de home en nummerdetail pagina, alleen met andere content en een aantal kleine afwijkingen. De pagina’s heb ik dus gedeeltelijk overgenomen en aangepast waar nodig.
 
-**Kleine Details Aanpassen**  
+```css
+app.get('/', async (req, res) => {
+  res.render('index')
+})
+```
+
 Verder heb ik kleine details aangepast, zoals het goed formatteren van teksten. Sommige teksten paste niet goed in bepaalde kaders, omdat het dynamische content is. Ik heb er voor gezorgd dat tekst zich dus aanpast aan het de container, en bijsnijdt indien nodig. Ook heb ik toegevoegd dat kleine letters automatisch worden omzet tot hoofdletters, om namen netjes weer te geven.
 
 # Week van 25 maart
