@@ -117,11 +117,15 @@ Ook ben ik deze week begonnen met een nieuwe media query: darkmode. Aangezien ik
 
 ### WEEK 8
 
-Deze week draaide om de puntjes op de i, waar er nog veel van te zetten waren.
+**Evalueren**  
+Deze week draaide om de puntjes op de i. Samen met het team gingen we na wat er verder nog gedaan moest worden. Lorenzo maakte een to-do lijst met elementen die nog toegevoegd of gefixt moesten worden in de loop van de dagen. Ik nam een aantal taken op, en ging er direct mee aan de slag.
+
+**Prototypen en Uitwerken, Samen Ontwerpen** 
+Ik startte met het optimaliseren van de responsiveness bij de chatbox, stijlde ik foutmeldingen, maakte ik een 404-pagina en zorgde ik voor een volg-knop. Al deze taken namen best wat tijd in beslag, maar zorgde er wel voor dat het backend team verder kon werken aan deze functies nu ze in het document stonden en gestijld waren.
 
 # Week van 8 april
 
 ### WEEK 9
 
-Deze week...
+Deze week staat in het teken van de eindoplevering.
 
