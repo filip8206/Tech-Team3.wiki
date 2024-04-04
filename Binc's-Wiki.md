@@ -36,4 +36,47 @@ Toen we de filters hadden vastgelegd, heb ik deze uitgewerkt tot een menu, zodat
 
 ### WEEK 5
 
-**...**
+**Prototypen en Uitwerken, Samen Ontwerpen**  
+Deze week heb ik de filters volledige afgerond en samen met Lorenzo ervoor gezorgd dat deze werken en aanpassen op verschillende states. Zo moet er worden aangeven dat er filters zijn geselecteerd en welke en hoeveel dat er zijn. Dit heb ik aan de hand van Javascript gedaan, om bij te houden welke filters zijn toegepast.
+
+**Responsiveness**  
+Ook heb ik deze week gewerkt aan responsiveness. De website is een mobile-first ontwerp, welke we óók wilden uitbreiden naar desktop - en alles daar tussenin - om het inclusiever te maken en meer gebruikers te trekken. Ik heb één kantelpunt toegevoegd: 800px, waarop een aantal elementen veranderen. Zoals de menubalk (van hamburger naar uitgeklapt), de padding en uitlijning van containers en de grootte van typografie en afbeeldingen. Zo zijn ze voor elk device geoptimaliseerd.
+
+**Meer Details Toevoegen**  
+Verder ben ik meer details gaan toevoegen, zoals animaties. De animaties maken de gebruikerservaring beter en geven een soepeler gevoel. Zo heb ik diverse animaties toegevoegd bij het hoveren op, uitklappen van en klikken op elementen.
+
+# Week van 18 maart
+
+### WEEK 6
+
+**Prototypen en Uitwerken, Samen Ontwerpen**  
+Deze week heb ik nieuwe pagina’s gekoppeld en mij verdiept hoe ik deze werkend kan maken. Ik wilde een begin gaan maken op de match en profieldetail pagina’s. Deze pagina’s zijn qua layout hetzelfde als de home en nummerdetail pagina, alleen met andere content en een aantal kleine afwijkingen. De pagina’s heb ik dus gedeeltelijk overgenomen en aangepast waar nodig.
+
+**Kleine Details Aanpassen**  
+Verder heb ik kleine details aangepast, zoals het goed formatteren van teksten. Sommige teksten paste niet goed in bepaalde kaders, omdat het dynamische content is. Ik heb er voor gezorgd dat tekst zich dus aanpast aan het de container, en bijsnijdt indien nodig. Ook heb ik toegevoegd dat kleine letters automatisch worden omzet tot hoofdletters, om namen netjes weer te geven.
+
+# Week van 25 maart
+
+### WEEK 7
+
+**Samen Ontwerpen**  
+Deze week stond er veel op de planning. Ik begon met de like-button. Samen met Lorenzo keek ik naar de mogelijkheden om op te slaan wie welke nummers leuk vindt, om hun profiel erop af te stemmen. Wanneer iemand een nummer opslaat, moet dit natuurlijk worden gelogd, en er moet een visuele micro-interactie plaatsvinden. Lorenzo zorgde voor het backend gedeelte, en ik maakte de interactie plus de Javascript, aangezien de like animatie alleen moet afspelen wanneer je het nummer nog niet al leuk vond.
+
+**Evalueren**  
+De like animatie was lastiger dan ik dacht, aangezien ik een SVG wilde inkleuren, waar ik nog weinig verstand van had. Gelukkig heeft Danny mij goed geholpen en al mijn vragen beantwoord over SVG vullingen en strokes, waardoor ik een perfecte animatie kon maken. Ik vroeg het team om feedback, en paste deze indien mogelijk toe zodat de like knop perfect werkte.
+
+**Prototypen en Uitwerken**  
+Ook ben ik deze week begonnen met een nieuwe media query: darkmode. Aangezien ik eerder in dit project gebruik ben gaan maken van variabelen, kon ik deze eenvoudig implementeren. Ik vroeg aan het team welke kleuren combinaties zij het mooiste vonden, en implementeerde deze.
+
+# Week van 1 april
+
+### WEEK 8
+
+Deze week draaide om de puntjes op de i, waar er nog veel van te zetten waren.
+
+# Week van 8 april
+
+### WEEK 9
+
+Deze week...
+
