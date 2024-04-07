@@ -1,4 +1,4 @@
-# Week 1 en 2 - 12 en 26 februari
+# Week 1 en 2 - 5 en 12 februari
 ## Oriënteren en begrijpen, Prototypen en uitwerken
 In de eerste weken was het eigenlijk vooral opstarten met het project. Ik maakte kennis met Node.js, EJS en GIT. Deze weken had ik ook samen met Lorenzo de eerste opzet gebouwd voor onze server zoals de package requirements en de nodige middleware. De eerste packages die we hadden geïnstalleerd waren Express en Nodemon. Express is een eenvoudige manier om HTTP requests af te handelen en Nodemon was erg handig voor het draaien van onze server, omdat die automatisch je server herstart als je wijzigingen hebt toegepast. Als view Engine is ons aangeraden om EJS te gebruiken, omdat dat makkelijk te begrijpen is. Met deze basis zijn we begonnen om verder te werken aan onze server.
 
