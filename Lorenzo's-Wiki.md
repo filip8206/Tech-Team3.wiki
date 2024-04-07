@@ -157,20 +157,82 @@ Er waren een hoop dingen die ik niet begreep aan mongoDB waar ik vragen over ges
 
 **A - ORIËNTEREN EN BEGRIJPEN**
 
-DotENV
+Deze week hadden we les over veiligheid en wat je allemaal wilt laten zien van gebruikers etc. Hierdoor kwam ik erachter dat er een probleem was bij het gebruik van onze gebruikersnaam en wachtwoord van mongoDB in het server.js bestand. Een mooie oplossing voor dat probleem is door DOTenv te gebruiken, dat is een pakketje op npm die je variabelen in een andere locatie opslaat, een .env bestand. Je kunt het .env bestand opslaan op een locatie in de server die niet publiek is en als je het bestand ook in je .gitignore zet kun je veilig gegevens die je niet openbaar wilt maken toch gebruiken in je code.
 
 **B - VERBEELDEN EN CONCEPTUALISEREN**
 
-Ik ben deze week met verschillende 
+Ik ben deze week begonnen met het ophalen van de gegevens uit de database, het belang van de gebruikers in deze situatie is natuurlijk het willen bekijken van gegevens. Als je naar een site gaat over muziek is het belangrijk dat je een overzicht kunt zien van nummers. Om dat te kunnen doen heb ik een aantal dingen nodig: een lijst met nummers in een database, een verbinding tussen de back-end en de database en een template in EJS waar ik alle informatie van de database naar door stuur om het mooi te presenteren voor de gebruiker. De inrichting van mijn gegevens in de database is als volgt: elk nummer heeft een titel, artiest, een album, een tempo(BPM), een key, een path naar de cover. vervolgens heb ik een verbinding met de database gemaakt met de volgende code:
+```javascript
+const uri = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASS}@${process.env.DB_HOST}/?retryWrites=true&w=majority&appName=techteam3`
+
+const client = new MongoClient(uri, {
+  serverApi: {
+    version: ServerApiVersion.v1,
+    strict: true,
+    deprecationErrors: true,
+  }
+})
+
+app.get('/', async (req,res) => {
+  const db = client.db("muve")
+  const songColl = db.collection("songs")
+  const nummerLijst = await songColl.find().toArray()
+  res.render('index', {songs})
+}
+```
+Achteraf is het niet zo ingewikkeld, maar ik heb er heel lang over gedaan om de connectie met de database werkend te krijgen. De variabelen die ik uit de database krijg stop ik in een array met in elk array een object als nummer. Dat array stuur ik vervolgens door naar de 'index.ejs' waar ik de gegevens afgehandeld heb met de volgende code:
+
+```ejs
+<% for(var i=0; i<songs.length; i++) {%>
+            <a href="/detail?id=<%= songs[i]._id %>">
+                <div>
+                    <img class="hoofdfoto" src="./images/covers/<%= songs[i].albumId %>.png"
+                        alt="Achtergrondafbeelding">
+                    <div>
+                        <p><%= ((songs[i].likes.length/meesteLikes)*100).toFixed(0) %>%</p>
+                    </div>
+                </div>
+                <div class="genres-flex-main">
+                    <div class="titel-flex-main">
+                        <div>
+                            <h3><%= songs[i].title %></h3>
+                            <p><%= songs[i].artist %></p>
+                        </div>
+                        <div>
+                            <svg
+                                src="./images/iconen/hart_filled.svg" alt="Like"
+                                width="32px" height="32px" viewBox="0 0 24.00 24.00" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" stroke="#000000"
+                                stroke-width="0.00024000000000000003">
+
+                                <path
+                                    d="M2 9.1371C2 14 6.01943 16.5914 8.96173 18.9109C10 19.7294 11 20.5 12 20.5C13 20.5 14 19.7294 15.0383 18.9109C17.9806 16.5914 22 14 22 9.1371C22 4.27416 16.4998 0.825464 12 5.50063C7.50016 0.825464 2 4.27416 2 9.1371Z"
+                                    fill="none" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="grid-mini">
+                        <p><%= songs[i].genre %></p>
+                        <p><%= songs[i].bpm %></p>
+                        <p><%= songs[i].key %></p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+```
+Wat ik hier eigenlijk doe is voor elk object in de array een aantal sleutels laten zien, in dit geval de titel, artiest, genre, bpm, key en de afbeelding.
 
 **C - PROTOTYPEN EN UITWERKEN**
 
+Ik gebruik hier een for loop in plaats van forEach, omdat ik een spelfout had gemaakt waardoor ik dacht dat je geen forEach loops kunt gebruiken in EJS. Toen ik daar achter kwam vond ik het niet de moeite waard om deze loop te herschrijven naar een forEach loop. De reden dat ik liever forEach gebruik dan een for loop, is omdat een for loop variabelen gebruikt dat is op zichzelf prima maar wanneer je meerere loops binnen elkaar gebruikt kan dat onhandig worden.
 
 **D - EVALUEREN**
 
+Toen ik de functie werkend heb gekregen heb ik dat in de les aan mijn groepje laten zien, we hebben alle functionaliteit goed bekeken en we kwamen tot de conclusie dat dit lang niet genoeg is en dat we ook nog willen filteren. Daar ga ik volgende week mee aan de slag.
 
 **E - SAMEN ONTWERPEN**
 
+Op de vrijdag hebben we tijdens onze evaluatie ook naar het andere werk gekeken, ik was vooral bezig met de homepagina die Binc gemaakt had, omdat het voor mij belangrijk was om te weten welke informatie waar moest komen. We hebben gekozen voor twee verschillende manieren om het te laten zien en er was er al eentje klaar. Daar heb ik laten weten wat ik ervan vond en dat het misschien leuk was om een percentage van likes
 
 ## Week 6
 
@@ -187,3 +249,39 @@ Ik ben deze week aan de slag gegaan met het filter
 
 
 **E - SAMEN ONTWERPEN**
+
+
+## Week 7
+
+**A - ORIËNTEREN EN BEGRIJPEN**
+
+
+**B - VERBEELDEN EN CONCEPTUALISEREN**
+
+
+**C - PROTOTYPEN EN UITWERKEN**
+
+
+**D - EVALUEREN**
+
+
+**E - SAMEN ONTWERPEN**
+
+
+## Week 8
+
+**A - ORIËNTEREN EN BEGRIJPEN**
+
+
+**B - VERBEELDEN EN CONCEPTUALISEREN**
+
+
+**C - PROTOTYPEN EN UITWERKEN**
+
+
+**D - EVALUEREN**
+
+
+**E - SAMEN ONTWERPEN**
+
+
