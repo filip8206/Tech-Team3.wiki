@@ -19,10 +19,12 @@ Verder hadden we ook geleerd over input sanitization. Dit houdt in dat ingevulde
 ## Prototypen en uitwerken
 Ik was deze weken bezig om de registreer pagina werkend te maken en vervolgens een nieuw account toe te voegen aan de MongoDB. Hiervoor moest ik wel weer even opzoeken hoe HTML formulieren ook alweer werkten, maar dat bleek niet zo lastig te zijn. Het was ook erg eenvoudig om de Bcrypt en XSS modules te gebruiken. 
 
-`const formEmail = xss(req.body.email)
+```javascript
+const formEmail = xss(req.body.email)
 const formPassword = xss(req.body.password)
 const formName = xss(req.body.name)
-const hashedPassword = bcrypt.hashSync(formPassword, saltRounds)`
+const hashedPassword = bcrypt.hashSync(formPassword, saltRounds)
+```
 
 Om de MongoDB privé te kunnen houden mochten de inloggegevens van de database niet in onze code staan. Daarom hebben we gekozen om de dotENV module te gebruiken. Dit is een extern bestand met alle privé gegevens er in die nodig zijn om bij de database te komen. Dit bestand staat dan in de .gitignore waardoor die gegevens niet naar Github worden geupload.
 
@@ -47,14 +49,16 @@ Er was wel een probleem met Multer. De module sloeg de afbeeldingen goed op met 
 ## Prototypen en uitwerken
 Uiteindelijk heb ik Multer en Path samen gebruikt om de afbeeldingen goed op te kunnen slaan. Dat heb ik op de volgende manier gedaan. 
 
-`const storage = multer.diskStorage({
+``` javascript
+const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, 'public/images/users/')
   },
   filename: function (req, file, cb) {
     cb(null, req.session.userID + path.extname(file.originalname));
   }
-});`
+});
+```
 
 app.post('/profiel-aanmaken', upload.single('profilephoto') , async (req,res) => {
 
