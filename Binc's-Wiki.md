@@ -49,6 +49,48 @@ Toen we de filters hadden vastgelegd, heb ik deze uitgewerkt tot een menu, zodat
 **Prototypen en Uitwerken, Samen Ontwerpen**  
 Deze week heb ik de filters volledige afgerond en samen met Lorenzo ervoor gezorgd dat deze werken en aanpassen op verschillende states. Zo moet er worden aangeven dat er filters zijn geselecteerd en welke en hoeveel dat er zijn. Dit heb ik aan de hand van Javascript gedaan, om bij te houden welke filters zijn toegepast.
 
+Ook heb ik deze week een van mijn meest complexe container gemaakt. Deze container is dynamisch en bevindt zich in een grid. De container is vervolgens schaalbaar en veranderbaar van een grid- naar een list-view, wat ervoor zorgde dat ik veel flex-items in elkaar moest plaatsen. Maar het is gelukt, samen met het backend team, en daar ben ik trots op:
+
+```ejs
+            <% for(var i=0; i<songs.length; i++) {%>
+            <a href="/detail?id=<%= songs[i]._id %>">
+                <div>
+                    <img class="hoofdfoto" src="./images/covers/<%= songs[i].albumId %>.png"
+                        alt="Achtergrondafbeelding">
+                    <div>
+                        <p><%= ((songs[i].likes.length/meesteLikes)*100).toFixed(0) %>%</p>
+                    </div>
+                </div>
+                <div class="genres-flex-main">
+                    <div class="titel-flex-main">
+                        <div>
+                            <h3><%= songs[i].title %></h3>
+                            <p><%= songs[i].artist %></p>
+                        </div>
+                        <div>
+                            <svg id="<%= songs[i]._id %>" onclick="likeButton('<%= songs[i]._id %>')"
+                                src="./images/iconen/hart_filled.svg" alt="Like"
+                                class="<% for(var j=0; j<likes.length; j++) { if(likes[j] == songs[i]._id){ %>liked<% }} %>"
+                                width="32px" height="32px" viewBox="0 0 24.00 24.00" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" stroke="#000000"
+                                stroke-width="0.00024000000000000003">
+
+                                <path
+                                    d="M2 9.1371C2 14 6.01943 16.5914 8.96173 18.9109C10 19.7294 11 20.5 12 20.5C13 20.5 14 19.7294 15.0383 18.9109C17.9806 16.5914 22 14 22 9.1371C22 4.27416 16.4998 0.825464 12 5.50063C7.50016 0.825464 2 4.27416 2 9.1371Z"
+                                    fill="none" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="grid-mini">
+                        <p><%= songs[i].genre %></p>
+                        <p><%= songs[i].bpm %></p>
+                        <p><%= songs[i].key %></p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+```
+
 **Responsiveness**  
 Ook heb ik deze week gewerkt aan responsiveness. De website is een mobile-first ontwerp, welke we óók wilden uitbreiden naar desktop - en alles daar tussenin - om het inclusiever te maken en meer gebruikers te trekken. Ik heb één kantelpunt toegevoegd: 800px, waarop een aantal elementen veranderen. Zoals de menubalk (van hamburger naar uitgeklapt), de padding en uitlijning van containers en de grootte van typografie en afbeeldingen. Zo zijn ze voor elk device geoptimaliseerd.
 
