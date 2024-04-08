@@ -551,12 +551,75 @@ Ik heb deze week enorm veel samengewerkt met Binc (front-end), om het liken en u
 
 **A, B & C**
 
+Deze week was erg warrig, ik heb geen overzicht bijgehouden van wat ik precies gedaan heb dus ik laat wat korte dingen zien.
 
+De profielpagina van jezelf en van iemand anders waren eerst verschillende URL's, maar dat is niet nodig is. Om dat op te lossen heb ik gecheckt of er een id in de URL zit, wanneer dat niet zo is word de ingelogde gebruiker automatisch laten zien.
+```javascript
+let matchID = req.query.id
+    if(req.query.id){matchID = req.query.id}
+    else{matchID = req.session.userID}
+```
+
+Ik heb nog een volg functie toegevoegd, wat eigenlijk hetzelfde is als het liken maar dan met andere namen voor de variabelen. Ook heb ik het zo gemaakt dat je alleen kunt chatten met mensen die je volgt, wanneer je iemand ontvolgt word de chat dan ook automatisch verwijderd, die code ziet er als volgt uit:
+```javascript
+// een match volgen
+app.post('/followUser', async (req,res) => {
+  const followUser = req.body.userID
+  const db = client.db("muve")
+  const coll = db.collection("users")
+  const chatColl = db.collection("chats")
+
+  //toevoegen bij following
+  await coll.updateOne({_id: new ObjectId(followUser)}, { $push: {followers: req.session.userID}})
+
+  //toevoegen bij followers
+  await coll.updateOne({_id: new ObjectId(req.session.userID)}, { $push: {following: followUser}})
+
+  const chat = await coll.findOne({_id: new ObjectId(followUser)})
+
+  if(chat.following){
+    chat.following.forEach((follower) => {
+      if(follower === req.session.userID){
+        chatColl.insertOne({
+          users: [req.session.userID, followUser],
+          chat: []
+        })
+        console.log("de users volgen elkaar, er wordt een chat aangemaakt")
+      }
+    })
+  }
+})
+
+// een match ontvolgen
+app.post('/unfollowUser', async (req,res) => {
+  const followUser = req.body.userID
+  const db = client.db("muve")
+  const coll = db.collection("users")
+  const chatColl = db.collection("chats")
+
+  const chat = await coll.findOne({_id: new ObjectId(followUser)})
+
+  if(chat.following){
+    chat.following.forEach((follower) => {
+      if(follower === req.session.userID){
+        chatColl.deleteOne({
+          $and: [
+            { users: req.session.userID },
+            { users: followUser }
+          ]
+        })
+        console.log("de users volgen elkaar niet meer, de chat wordt verweiderd")
+      }
+    })
+  }
+```
+
+Er zijn nog allemaal kleine patches die ik gedaan heb maar dit zijn mijn highlights. Je kunt al mijn werk zien in gitHub.
 
 **D - EVALUEREN**
 
-Deze week heb ik het hele prototype
+Deze week heb ik het hele prototype meerdere keren doorgenomen om zo veel mogelijk bugs eruit te halen, dat heeft het hele team gedaan. Verder heb ik ook mijn vader het prototype door laten nemen om te kijken of hij toevallig iets kon vinden wat niet werkte. Dat heeft hij gelukkig niet kunnen vinden.
 
 **E - SAMEN ONTWERPEN**
 
-
+Ik heb in de laatste week het meeste samengewerkt, ik heb veel gezocht naar fouten in de website of dingen die we beter anders kunnen maken. Ik heb veel feedback gegeven aan mijn teamgenoten en ik heb heel kritisch gekeken naar iedereen zijn werk. Hierdoor werkte we enorm veel samen, er werd constant in de groepsapp gepraat over wat gedaan moest worden. Ik had bedacht om een lijstje te gaan bijhouden met alle punten die verbeterd moesten worden en daar hebben we op dinsdag in de les een taakverdeling over gemaakt. Iedereen heeft netjes alles opgelost en is blijven zoeken naar meer verbeterpunten totdat de deadline kwam en daar hebben we alles ingeleverd.
