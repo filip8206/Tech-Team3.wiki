@@ -208,9 +208,10 @@ Verder werkte ik de darkmode nóg verder uit, zodat elk icoontje en accentkleur 
 
 Deze week heb ik veel met het team samen gezeten om feedback te verwerken, elkaar te helpen en de laatste bugs op te lossen. We evalueerde ons product en zorgde dat alles perfect werkte voor de eindoplevering.
 
-# Week van 8 april
+# Reflectie
 
-### WEEK 9
+Ik vond dit een interessant project, en voornamelijk leuk omdat je je eigen kant mocht kiezen en echt in een team samenwerkte waarin iedereen deed waar diegene goed in was. Ik leerde veel nieuwe dingen, zoals EJS, GIT en Javascript functies. Ik vind het ontzettend gaaf wat we hebben gecreëerd met zijn vieren.
 
-Deze week staat in het teken van de eindoplevering.
+Het project was zelfs zo leuk, dat ik nog dagen zou kunnen doorwerken aan uitbreidingen van de huidige site. Denk aan meer afgestemde en dynamische content, meer persoonlijke touches geven en een betere versie van de chat. Verder zouden we nog gegevens kunnen importeren via API's, wat we nu niet hebben gedaan. 
 
+Ik dacht eerst dat ik backend moest kiezen om meer kennis te vergaren voor de toekomst, maar uiteindelijk viel dat erg mee en heb ik best veel opgestoken van hun kant. Zeker niet alles, want ik heb zelf frontend gekozen, maar vond het interessant om samen te werken en te zien hoe we elkaar konden aanvullen.
