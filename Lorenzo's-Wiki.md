@@ -232,55 +232,330 @@ Toen ik de functie werkend heb gekregen heb ik dat in de les aan mijn groepje la
 
 **E - SAMEN ONTWERPEN**
 
-Op de vrijdag hebben we tijdens onze evaluatie ook naar het andere werk gekeken, ik was vooral bezig met de homepagina die Binc gemaakt had, omdat het voor mij belangrijk was om te weten welke informatie waar moest komen. We hebben gekozen voor twee verschillende manieren om het te laten zien en er was er al eentje klaar. Daar heb ik laten weten wat ik ervan vond en dat het misschien leuk was om een percentage van likes
+Op de vrijdag hebben we tijdens onze evaluatie ook naar het andere werk gekeken, ik was vooral bezig met de homepagina die Binc gemaakt had, omdat het voor mij belangrijk was om te weten welke informatie waar moest komen. We hebben gekozen voor twee verschillende manieren om het te laten zien en er was er al eentje klaar. Daar heb ik laten weten wat ik ervan vond en dat het misschien leuk was om een percentage van likes te laten zien.
 
 ## Week 6
 
-**A - ORIËNTEREN EN BEGRIJPEN**
-Ik ben deze week aan de slag gegaan met het filter
+**A, B & C**
+Als je als gebruiker een specifiek nummer zoekt, of een bepaalde voorkeur hebt voor nummers is het handig als je het overzicht van nummers kunt filteren. Hierom hebben we besloten dat we een filter in de website willen maken waardoor je het overzicht van nummers wat specifieker kunt maken als je iets zoekt. Ook is het handig als je je pagina wilt delen of opslaan dat je filterinstellingen blijven staan, hierom zet ik de instellingen in de URL, dat is nodig omdat je anders buiten de scope van je GET of POST request gaat. Je zou ook de variabelen van het filter buiten de scope kunnen halen en lokaal op de server kunnen opslaan of in cookies, maar dan kun je niet een gefilterde pagina delen. voor deze functionaliteit heb ik een aantal dingen nodig:
 
-**B - VERBEELDEN EN CONCEPTUALISEREN**
+1. Het filter formulier uit de EJS moet een POST request sturen die ik vervolgens ontvang op de server
+2. Het in het POST request moet ik alle filterinstellingen omzetten naar een URL die terug te lezen is bij het GET request
+3. De URL moet worden omgezet naar variabelen in de GET request
+4. Er moet een if-statement komen voor als je wel of geen filter gebruikt
+5. De gegevens worden gefilterd en gesorteerd en op dezelfde manier als eerst getoond
 
+Ik heb dat met de volgende code gedaan:
+```javascript
+app.get('/', async (req,res) => {
+  const db = client.db("muve")
+  const songColl = db.collection("songs")
 
-**C - PROTOTYPEN EN UITWERKEN**
+  //nummers ophalen + pagina renderen
+  if(Object.keys(req.query).length > 0){
+    const {sorteren} = req.query
+    const key = req.query.key.split(",")
+    const genre = req.query.genre.split(",")
+    let bpm = req.query.bpm.split(",")
+    bpm = [parseInt(bpm[0]), parseInt(bpm[1])]
+    console.log(key, genre, sorteren, bpm)
 
+    let songs = await songColl.find({
+      "bpm": { $gte: bpm[0], $lte: bpm[1] },
+      "genre": { $in: Array.isArray(genre) ? genre : [genre] },
+      "key": { $in: Array.isArray(key) ? key : [key] }
+    }).sort({[sorteren]: -1}).toArray()
+    res.render('index', {songs})
+  }else{
+    let songs = await songColl.find({}).toArray()
+    res.render('index', {songs})
+  }
+```
+
+Ik heb een aantal problemen moeten oplossen om dit zover te krijgen, als eerste komen arrays als strings uit de URL, hierdoor moet je de strings weer terug omzetten, dat doe je met de .split() functie, je geeft daar een waarde mee waar allee gegevens mee worden gescheiden in mijn geval een "," en dan geeft die functie een mooi array terug. Als tweede alle type variabelen die je meegeeft in een URL komen er als strings uit, maar ik wil niet altijd een string gebruiken bijvoorbeeld bij het BPM. Om dit op te lossen maak ik van de array met BPM een array met BPM als integer door de parseInt() functie te gebruiken, die zet elke variabele om naar een integer. Vervolgens heb ik een if statement gemaakt waarin ik kijk of er gegevens zijn meegegeven in de URL, want dat is natuurlijk niet altijd het geval. En daarna stuur ik de gegevens die uit de database terugkomen mee naar de index.ejs pagina.
 
 **D - EVALUEREN**
 
+Zelf heb ik tijdens het coderen constant nagedacht of er uitzonderingen zijn waar ik rekening mee moet houden, wat als bijvoorbeeld iemand filtert op alleen BPM en diegene wilt alle key's zien, dat kan dan niet omdat je filtert op een key die leeg is. Hiervoor heb ik bij het POST request veel if statements gemaakt voor als een variabele leeg is hoe die dan opgevuld moet worden.
+```javascript
+if(key === undefined){key=["a", "b", "c", "d", "e", "f", "g"]}
+```
 
 **E - SAMEN ONTWERPEN**
 
+Op de vrijdag hebben we weer een soort kort overleg gehouden om te kijken wie wat gedaan heeft, ik heb het hele team met het prototype laten spelen om te kijken of ze het goed genoeg vonden. Iedereen vond eigenlijk wel dat het prototype aan de eisen voor het filteren voldoet dus dat was voor mij een makkelijke feedback. Ik heb ook in deze week geleerd hoe ik moest communiceren met chatGPT. Het is namelijk heel lastig om op de site van mongoDB te vinden hoe je een query schrijft voor het idee dat ik heb, maar mongoDB kan je daar heel makkelijk antwoord op geven. Om ervoor te zorgen dat ik wel begrijp wat ik codeer zorg ik dat ik altijd in mijn vraag naar chatGPT andere namen voor variabelen gebruik als de variabelen die ik daadwerkelijk in mijn code heb, waardoor ik zie wat met welke variabele gebeurt.
 
 ## Week 7
 
-**A - ORIËNTEREN EN BEGRIJPEN**
+**A, B & C**
+
+Voor deze week heb ik een flinke taak op me genomen, ik wil het mogelijk maken voor gebruikers om te chatten. Ik heb er lang over nagedacht en ben tot de conclusie gekomen dat ik twee opties heb: als eerste kon ik voor elke chat een cluster aanmaken, op deze manier kun je je chats duidelijk binnen een cluster laten zien. Ik heb echter gekozen om voor alle chats samen één cluster te gebruiken, op deze manier houd ik de database overzichtelijk door niet te veel clusters te maken. Ook is het op die manier heel lastig om erachter te komen tussen welke accounts de chats zijn en moet je alle clusters door gaan in plaats van alle items in een cluster. Een ander voordeel is dat ik niet een heel cluster hoef op te vragen van MongoDB, maar dat ik een array krijg met objecten erin, elk object is een bericht en bevat metadata over welke gebruiker het bericht gestuurd heeft.
+
+Er zijn een aantal dingen nodig voor een werkende chat: 
+1. Een pagina die je chat laat zien
+2. Een formulier met een chatbox en verzend knop
+3. Een POST request waarin je de chat naar de database stuurt om op te slaan
+4. Een GET request waar ik de chatgegevens ophaal en doorstuur naar de EJS pagina
+
+Ik heb dat als volgt uitgewerkt in de server.js:
+```javascript
+app.get('/chat', async (req,res) => {
+    const db = client.db("muve")
+    const chatColl = db.collection("chats")
+    const userColl = db.collection("users")
+
+    // chatbox gegevens ophalen
+    let chats
+    if(Object.keys(req.query).length > 0){
+      chats = await chatColl.findOne({$and: [
+        {users: userID},
+        {users: req.query.chatID}
+      ]})
+      chats.users.forEach((otherUser) => {if(otherUser != req.session.userID){req.session.chatID = otherUser}})
+      req.session.chatID = req.query.chatID
+    } else {
+      if(chats != null ){
+        chats = await chatColl.findOne({users: userID})
+        chats.users.forEach((otherUser) => {if(otherUser != req.session.userID){
+          req.session.chatID = otherUser
+          res.redirect(`/chat?chatID=${otherUser}`)
+        }})
+      }
+    }
+
+    //als je geen chats hebt meteen pagina renderen
+    if(!chats){res.render(`chat`, {chats, userID})}
+    else{
+      let volgorde = ["receive", "send"]
+      req.session.echteChatID = chats._id
+      if(chats.users[0] === userID){
+        volgorde.reverse()
+        req.session.chatUser = 0
+      } else {req.session.chatUser = 1}
+
+      // chat overzicht gegevens ophalen
+      const chatOverzicht = await chatColl.find({users: userID}).toArray()
+      let andereGebruikers = []
+      chatOverzicht.forEach((chat) => {
+        chat.users.forEach((user) => {if(user != userID){
+          let zetErin = new ObjectId(user)
+          andereGebruikers.push(zetErin)
+        }})
+      })
+      const overzichtGegevens = await userColl.find({_id: { $in: Array.isArray(andereGebruikers) ? andereGebruikers : [genandereGebruikersre] }}).toArray()
+
+      res.render('chat', {chats, volgorde, overzichtGegevens, userID})
+    }
+  }
+  req.session.backURL = req.url
+})
+
+app.post('/sendChat', async (req,res) => {
+  const db = client.db("muve")
+  const coll = db.collection("chats")
+  const sendChat = {user: req.session.chatUser, text: req.body.chat}
+  await coll.updateOne({_id: new ObjectId(req.session.echteChatID)}, {$push: {chat: sendChat}})
+  res.redirect(`/chat?chatID=${req.session.chatID}`)
+})
+```
+Ik kijk in de URL welke chat een gebruiker heeft geselecteerd, de vormgeving is namelijk zo gemaakt dat we op een pagina een chat selecteren en laten zien. Dat maakt het voor mij meer een uitdaging dan als we dat los zouden doen. Wanneer de gebruiker geen chat id in de URL heeft laat ik gewoon de eerste chat in de database zien, anders zoek ik de chat waar de gebruiker deel aan neemt en de gebruiker uit de URL aan deelnemen. Vervolgens kijk ik welke chat van de ingelogde gebruiker gebruiker is, want die laat ik natuurlijk aan de rechter kant van het scherm zien, om dit te doen geef ik een array mee die de juiste naam voor in de class op de front-end bevat waardoor dat werkt. Ook sla ik het id van de chat op in session storage, zodat je je chat in de juiste chat verstuurt als je er meerdere hebt. Daarna maak ik een array met alle gebruikers waar je een chat mee hebt en dan ga ik voor elke gebruiker wat gegevens ophalen zoals naam en foto om die te laten zien in het overzicht aan de linker kant van het scherm.
 
 
-**B - VERBEELDEN EN CONCEPTUALISEREN**
+Ook heb ik in dezelfde week een systeem gemaakt waarin een gebruiker nummers kan liken, dat is natuurlijk handig voor de gebruiker omdat die dan kan zien welke nummers die zelf leuk vind en van andere gebruikers kan zien wat voor muzieksmaak die heeft en of hij diegene wilt volgen. Voor een like systeem moeten een aantal dingen gebeuren:
 
+1. De database moet voor elk nummer een sleutel hebben met alle gebruikers die het nummer liken, en andersom hebben gebruikers een sleutel nodig met een array met alle nummers die ze geliked hebben
+2. Elke like knop moet aan de database doorgeven dat je een nummer toevoegd aan je likes
+3. Wanneer je iets wilt un-liken moet je dat ook aan de database doorgeven
+4. gelikete nummers moeten worden opgehaald en op behoorlijk wat pagina's worden laten zien
 
-**C - PROTOTYPEN EN UITWERKEN**
+Ik heb dat opgelost met de volgende code:
+```javascript
+// een post liken
+app.post('/likePost', async (req, res) => {
+  const songID = req.body.songID
+  const userID = req.session.userID
+  const db = client.db("muve")
+  const coll = db.collection("users")
+  const songColl = db.collection("songs")
+
+  //like aan de user db toevoegen
+  await coll.updateOne({_id: new ObjectId(userID)}, { $push: {likes: songID}})
+
+  //like aan de nummer db toevoegen
+  await songColl.updateOne({_id: new ObjectId(songID)}, { $push: {likes: userID}})
+})
+
+// een post unliken
+app.post('/unlikePost', async (req, res) => {
+  const songID = req.body.songID
+  const userID = req.session.userID
+  const db = client.db("muve")
+  const coll = db.collection("users")
+  const songColl = db.collection("songs")
+
+  //like van de user db verweideren
+  await coll.updateOne({_id: new ObjectId(userID)}, { $pull: {likes: songID}})
+
+  //like van de nummer db verweideren
+  await songColl.updateOne({_id: new ObjectId(songID)}, { $pull: {likes: userID}})
+})
+```
+Ik maak gebruik van een functie in javascript gekoppeld aan het EJS bestand waardoor ik een POST request stuur met daarin het ID van de gebruiker dat ziet er als volgt uit:
+```javascript
+function likeButton(likeId) {
+  const likeItem = document.getElementById(likeId);
+
+  // Controleer of de class "liked" nog niet is toegevoegd aan likeItem
+  if (!likeItem.classList.contains('liked')) {
+    likeItem.classList.add('liked');
+    console.log("Like button werkt");
+
+    event.stopPropagation();
+    event.preventDefault();
+
+    // URL waar de POST-request naartoe wordt gestuurd
+    const url = 'http://localhost:9000/likePost';
+
+    // De gegevens die je wilt verzenden (in JSON-formaat)
+    const data = {
+      songID: likeId
+    };
+
+    // Instellingen voor het POST-verzoek
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    };
+
+    const likeCount = document.getElementById('songLikeCount');
+    if (likeCount) {
+    let likeCountValue = Number(likeCount.innerText);
+
+    likeCountValue ++
+    likeCount.innerHTML = (likeCountValue).toString();
+    console.log(likeCountValue);
+    }
+
+    // Stuur het POST-verzoek met behulp van fetch
+    fetch(url, requestOptions)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Netwerkrespons was niet ok');
+        }
+        return response.text(); // Lees de JSON van de respons
+      })
+      .then(data => {
+        console.log('Response ontvangen:', data);
+        // Hier kun je de ontvangen gegevens verwerken
+      })
+      .catch(error => {
+        console.error('Er is een fout opgetreden:', error);
+      });
+  } 
+  
+  
+  else {
+    likeItem.classList.remove('liked');
+    console.log("Unlike button werkt");
+
+    event.stopPropagation();
+    event.preventDefault();
+
+    likeItem.classList.add("heartbeat-remove");
+    setTimeout(function () {
+      likeItem.classList.remove("heartbeat-remove");
+    }, 1000);
+
+    // URL waar de POST-request naartoe wordt gestuurd
+    const url = 'http://localhost:9000/unlikePost';
+
+    // De gegevens die je wilt verzenden (in JSON-formaat)
+    const data = {
+      songID: likeId
+    };
+
+    // Instellingen voor het POST-verzoek
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    };
+
+    const likeCount = document.getElementById('songLikeCount');
+    if (likeCount) {
+    let likeCountValue = Number(likeCount.innerText);
+
+    likeCountValue -- 
+    likeCount.innerHTML = likeCountValue
+    console.log(likeCountValue)
+    }
+
+    // Stuur het POST-verzoek met behulp van fetch
+    fetch(url, requestOptions)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Netwerkrespons was niet ok');
+        }
+        return response.text(); // Lees de JSON van de respons
+      })
+      .then(data => {
+        console.log('unliked');
+        // Hier kun je de ontvangen gegevens verwerken
+      })
+      .catch(error => {
+        console.error('Er is een fout opgetreden:', error);
+      });
+  }
+}
+```
+Wanneer ik het id van de like heb ontvangen in het POST request zet ik het id van het nummer in de lijst van gelikete nummers en zet ik het id van de gebruiker in de lijst van geliket door welk account van het nummer. Dit is nu extra werk, maar dat maakt het makkelijker om later de likes op te halen. Als je bij iemands account likes wilt laten zien kun je heel makkelijk een array opvragen en dan elk item uit de array terug halen uit de database van nummers waardoor je de nummers kunt laten zien. Dat heb ik bijvoorbeeld gedaan op de detailpagina van profielen:
+```javascript
+app.get('/matchprofiel', async (req,res) => {
+    let matchID = req.query.id
+    const db = client.db("muve")
+    const userColl = db.collection("users")
+    const songColl = db.collection("songs")
+    const volgers = await userColl.findOne({_id: new ObjectId(req.session.userID)})
+    const user = await userColl.findOne({_id: new ObjectId(matchID)})
+    const userID = req.session.userID
+    let likes
+    if(user.likes.length > 0){
+      const likeID = user.likes.map(id => new ObjectId(id))
+      likes = await songColl.find({_id: { $in: likeID}}).toArray()
+    }
+    if (matchID == req.session.userID) {
+      const eigenProfiel = true
+      res.render('matchprofiel', {user, likes, volgers, backButtonURL, eigenProfiel, userID})
+    } else {
+      const eigenProfiel = false
+      res.render('matchprofiel', {user, likes, volgers, backButtonURL, eigenProfiel, userID})
+    }
+})
+```
 
 
 **D - EVALUEREN**
 
+Ik was deze week vooral veel zelf aan het evalueren tijdens het coderen. Ik ging gewoon aan de slag met een taak en elke keer testen als ik iets had dat werkte. Wanneer ik aan het testen was ging ik zoeken naar uitzonderingen die je als bij een gebruiker kunnen voorkomen, bijvoorbeeld het un-liken van een nummer, ik had daar nooit over nagedacht totdat ik eenmaal bezig was. Het is voor mij dus erg handig om al werkend constant te testen of het werkt en of ik bugs kan vinden die ik eruit kan halen. Ook heb ik natuurlijk vrijdag tijdens de evaluatie met het team gekeken naar mijn functies om te kijken of hun het goed vonden werken.
 
 **E - SAMEN ONTWERPEN**
+Ik heb deze week enorm veel samengewerkt met Binc (front-end), om het liken en un-liken goed te krijgen, hij had namelijk mooie animaties gemaakt, maar daarvoor was het nodig dat een class van een image veranderde. Ik heb Binc daarbij geholpen door voor hem in EJS de classes toe te voegen wanneer nummers geliked zijn en niet. Ook heb ik natuurlijk Filip geholpen met vragen die hij had over de code die hij aan het maken was. Ik heb meer kennis over node.js dan Filip, waardoor ik hem soms makkelijk kon helpen met een probleem waar hij tegenaan liep.
 
 
 ## Week 8
 
-**A - ORIËNTEREN EN BEGRIJPEN**
+**A, B & C**
 
-
-**B - VERBEELDEN EN CONCEPTUALISEREN**
-
-
-**C - PROTOTYPEN EN UITWERKEN**
 
 
 **D - EVALUEREN**
 
+Deze week heb ik het hele prototype
 
 **E - SAMEN ONTWERPEN**
 
