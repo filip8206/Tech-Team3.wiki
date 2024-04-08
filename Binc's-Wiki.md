@@ -93,6 +93,25 @@ Deze week stond er veel op de planning. Ik begon met de like-button. Samen met L
 **Evalueren**  
 De like animatie was lastiger dan ik dacht, aangezien ik een SVG wilde inkleuren, waar ik nog weinig verstand van had. Gelukkig heeft Danny mij goed geholpen en al mijn vragen beantwoord over SVG vullingen en strokes, waardoor ik een perfecte animatie kon maken. Ik vroeg het team om feedback, en paste deze indien mogelijk toe zodat de like knop perfect werkte.
 
+```javascript
+function likeButton(likeId) {
+  const likeItem = document.getElementById(likeId);
+
+  if (!likeItem.classList.contains('liked')) {
+    likeItem.classList.add('liked');
+    console.log("Like button werkt");
+
+    event.stopPropagation();
+    event.preventDefault();
+
+    likeItem.classList.add("heartbeat");
+    setTimeout(function () {
+      likeItem.classList.remove("heartbeat");
+    }, 1000);
+
+    const url = 'http://localhost:9000/likePost';
+```
+
 **Prototypen en Uitwerken**  
 Ook ben ik deze week begonnen met een nieuwe media query: darkmode. Aangezien ik eerder in dit project gebruik ben gaan maken van variabelen, kon ik deze eenvoudig implementeren. Ik vroeg aan het team welke kleuren combinaties zij het mooiste vonden, en implementeerde deze.
 
