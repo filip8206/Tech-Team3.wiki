@@ -123,6 +123,16 @@ Deze week draaide om de puntjes op de i. Samen met het team gingen we na wat er 
 **Prototypen en Uitwerken, Samen Ontwerpen** 
 Ik startte met het optimaliseren van de responsiveness bij de chatbox, stijlde ik foutmeldingen, maakte ik een 404-pagina en zorgde ik voor een volg-knop. Al deze taken namen best wat tijd in beslag, maar zorgde er wel voor dat het backend team verder kon werken aan deze functies nu ze in het document stonden en gestijld waren.
 
+Ook zorgde ik er samen met het backend team voor dat bepaalde pagina's persoonlijker werden. Met EJS code zorgde we hiervoor. In plaats van dat je gebruikersnaam op je profiel staat, staat er bijv. 'jou', en als nog niemand iets geliket heeft, staat er een melding dat dat zo is. Dit maakt het nét wat persoonlijker. 
+
+```ejs
+            <% if (eigenProfiel) { %>
+            <h2>Nummers jij leuk vindt</h2>
+            <% } else { %>
+            <h2>Nummers die <%= user.name.split(" ")[0] %> leuk vindt</h2>
+            <% } %>
+```
+
 # Week van 8 april
 
 ### WEEK 9
