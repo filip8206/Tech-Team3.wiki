@@ -135,6 +135,8 @@ Ook zorgde ik er samen met het backend team voor dat bepaalde pagina's persoonli
 
 Verder werkte ik de darkmode nóg verder uit, zodat elk icoontje en accentkleur zich aanpast op de gebruiker. 
 
+Deze week heb ik veel met het team samen gezeten om feedback te verwerken, elkaar te helpen en de laatste bugs op te lossen. We evalueerde ons product en zorgde dat alles perfect werkte voor de eindoplevering.
+
 # Week van 8 april
 
 ### WEEK 9
