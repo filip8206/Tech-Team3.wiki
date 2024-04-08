@@ -140,7 +140,17 @@ Ook ben ik deze week begonnen met een nieuwe media query: darkmode. Aangezien ik
 Deze week draaide om de puntjes op de i. Samen met het team gingen we na wat er verder nog gedaan moest worden. Lorenzo maakte een to-do lijst met elementen die nog toegevoegd of gefixt moesten worden in de loop van de dagen. Ik nam een aantal taken op, en ging er direct mee aan de slag.
 
 **Prototypen en Uitwerken, Samen Ontwerpen** 
-Ik startte met het optimaliseren van de responsiveness bij de chatbox, stijlde ik foutmeldingen, maakte ik een 404-pagina en zorgde ik voor een volg-knop. Al deze taken namen best wat tijd in beslag, maar zorgde er wel voor dat het backend team verder kon werken aan deze functies nu ze in het document stonden en gestijld waren.
+Ik startte met het optimaliseren van de responsiveness bij de chatbox, stijlde ik foutmeldingen, maakte ik een 404-pagina en zorgde ik voor een volg-knop. Al deze taken namen best wat tijd in beslag, maar zorgde er wel voor dat het backend team verder kon werken aan deze functies nu ze in het document stonden en gestijld waren. Ook heb ik me verdiept in het maken van SVG animaties. D.m.v. de paths aan te padden met keyframes, kon ik gave microinteracties maken op bepaalde plekken, waaronder het logo:
+
+```css
+#logo path:nth-of-type(1) {
+	fill: var(--accent1);
+}
+
+#logo path:nth-of-type(1) {
+	animation: huppelen 2s ease-in-out;
+}
+```
 
 Ook zorgde ik er samen met het backend team voor dat bepaalde pagina's persoonlijker werden. Met EJS code zorgde we hiervoor. In plaats van dat je gebruikersnaam op je profiel staat, staat er bijv. 'jou', en als nog niemand iets geliket heeft, staat er een melding dat dat zo is. Dit maakt het nét wat persoonlijker. 
 
