@@ -133,6 +133,8 @@ Ook zorgde ik er samen met het backend team voor dat bepaalde pagina's persoonli
             <% } %>
 ```
 
+Verder werkte ik de darkmode nóg verder uit, zodat elk icoontje en accentkleur zich aanpast op de gebruiker. 
+
 # Week van 8 april
 
 ### WEEK 9
