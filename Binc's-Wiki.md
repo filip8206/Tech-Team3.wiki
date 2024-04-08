@@ -88,7 +88,7 @@ Verder heb ik kleine details aangepast, zoals het goed formatteren van teksten. 
 ### WEEK 7
 
 **Samen Ontwerpen**  
-Deze week stond er veel op de planning. Ik begon met de like-button. Samen met Lorenzo keek ik naar de mogelijkheden om op te slaan wie welke nummers leuk vindt, om hun profiel erop af te stemmen. Wanneer iemand een nummer opslaat, moet dit natuurlijk worden gelogd, en er moet een visuele micro-interactie plaatsvinden. Lorenzo zorgde voor het backend gedeelte, en ik maakte de interactie plus de Javascript, aangezien de like animatie alleen moet afspelen wanneer je het nummer nog niet al leuk vond.
+Deze week stond er veel op de planning. Ik begon met de like-button. Samen met Lorenzo keek ik naar de mogelijkheden om op te slaan wie welke nummers leuk vindt, om hun profiel erop af te stemmen. Wanneer iemand een nummer opslaat, moet dit natuurlijk worden gelogd, en er moet een visuele micro-interactie plaatsvinden. Lorenzo zorgde voor het backend gedeelte, en ik maakte de interactie plus de Javascript, aangezien de like animatie alleen moet afspelen wanneer je het nummer nog niet al leuk vond. Ook moest ik ervoor zorgen dat de primaire actie van de container (naar de detail pagina gaan) niet werd uitgevoerd wanneer je op de like knop klikt die ook in de container zit. Dit deed ik aan de hand van 'event.stopPropagation();'.
 
 **Evalueren**  
 De like animatie was lastiger dan ik dacht, aangezien ik een SVG wilde inkleuren, waar ik nog weinig verstand van had. Gelukkig heeft Danny mij goed geholpen en al mijn vragen beantwoord over SVG vullingen en strokes, waardoor ik een perfecte animatie kon maken. Ik vroeg het team om feedback, en paste deze indien mogelijk toe zodat de like knop perfect werkte.
